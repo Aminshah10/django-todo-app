@@ -1,0 +1,79 @@
+
+{% extends "index.html" %}
+
+{% block title %}
+    About Us
+{% endblock %}
+
+{% block content %}
+
+<div class="about-container">
+
+    <div class="about-card">
+
+        <div class="about-header">
+            <h1>About My Todo App</h1>
+            <p>Stay organized. Stay productive.</p>
+        </div>
+
+        <div class="about-content">
+            <h2>What is My Todo App?</h2>
+
+            <p>
+                My Todo App is a simple and efficient task management
+                application designed to help you organize your daily
+                activities and manage your time more effectively.
+            </p>
+
+            <h2>What Can You Do?</h2>
+
+            <div class="features">
+
+                <div class="feature-box">
+                    <h3>📝 Create Tasks</h3>
+                    <p>Add new tasks with titles, descriptions and deadlines.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>✏️ Edit Tasks</h3>
+                    <p>Update your tasks whenever your plans change.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>🗑️ Delete Tasks</h3>
+                    <p>Remove tasks that you no longer need.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>📅 Sort Tasks</h3>
+                    <p>Organize tasks by creation date or deadline.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>🔐 User Accounts</h3>
+                    <p>Create an account and manage your personal tasks.</p>
+                </div>
+
+                <div class="feature-box">
+                    <h3>✅ Track Progress</h3>
+                    <p>Keep track of completed and pending tasks.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="about-footer">
+            <h3>Make Every Day Productive!</h3>
+            <p>Thanks for using My Todo App.</p>
+
+            <a href="{% url 'home' %}" class="submit-btn">
+                Back to Home
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

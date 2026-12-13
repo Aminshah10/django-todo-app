@@ -1,0 +1,107 @@
+{% extends "index.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_header %}
+    <header>
+        <h1>Dashboard</h1>
+        <p class="tagline">Overview of your task activity</p>
+    </header>
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Statistics -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <p>{{ total_tasks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Tasks</h3>
+            <p>{{ completed_tasks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Tasks</h3>
+            <p>{{ pending_tasks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Overdue Tasks</h3>
+            <p>{{ overdue_tasks }}</p>
+        </div>
+
+    </div>
+
+
+    <!-- Completion Rate -->
+    <div class="completion-card">
+
+        <div class="completion-header">
+            <h3>Completion Rate</h3>
+            <span>{{ completion_rate }}%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width: {{ completion_rate }}%;">
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Recent Tasks -->
+    <div class="recent-tasks">
+
+        <div class="recent-tasks-header">
+            <h3>Recent Tasks</h3>
+            <span>Last 5 tasks</span>
+        </div>
+
+        <div class="recent-tasks-list">
+
+            {% for task in recent_tasks %}
+
+                <div class="recent-task-item">
+
+                    <div class="recent-task-info">
+                        <h4>{{ task.title }}</h4>
+
+                        <span class="recent-task-date">
+                            {{ task.created_at|date:"M d, Y - H:i" }}
+                        </span>
+                    </div>
+
+                    {% if task.is_done %}
+                        <span class="recent-status completed">
+                            Completed
+                        </span>
+                    {% else %}
+                        <span class="recent-status pending">
+                            Pending
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <p class="no-recent-tasks">
+                    No recent tasks found!
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

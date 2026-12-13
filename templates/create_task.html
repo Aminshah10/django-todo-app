@@ -1,0 +1,61 @@
+
+{% extends "index.html" %}
+
+{% block title %}Create New Task{% endblock %}
+
+{% block content %}
+
+<div class="create-task-container">
+
+    <div class="form-header">
+        <h1>Create New Task</h1>
+        <p>Add a new task to your todo list.</p>
+    </div>
+
+    <form method="POST" class="task-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <label for="{{ form.title.id_for_label }}">Title</label>
+            {{ form.title }}
+            {{ form.title.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.description.id_for_label }}">Description</label>
+            {{ form.description }}
+            {{ form.description.errors }}
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.deadline.id_for_label }}">Deadline</label>
+            {{ form.deadline }}
+            {{ form.deadline.errors }}
+        </div>
+
+        <div class="form-checkbox">
+            {{ form.is_done }}
+            <label for="{{ form.is_done.id_for_label }}">Task completed</label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="submit-btn">
+                Create Task
+            </button>
+
+            <a href="{% url 'home' %}" class="cancel-btn">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

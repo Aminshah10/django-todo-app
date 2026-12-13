@@ -1,0 +1,44 @@
+<nav class="navbar">
+    <div class="navbar-container">
+
+        <a href="{% url 'home' %}" class="navbar-brand">
+            My Todo App
+        </a>
+
+        <ul class="navbar-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+        </ul>
+
+        <div class="navbar-auth">
+
+            {% if user.is_authenticated %}
+
+                <span class="username">
+                    {{ user.username }}
+                </span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="login-btn">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}" class="signup-btn">
+                    Sign Up
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>

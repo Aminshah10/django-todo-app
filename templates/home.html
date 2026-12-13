@@ -1,0 +1,192 @@
+
+{% extends "index.html" %}
+
+{% block title %}
+    My Tasks
+{% endblock %}
+
+{% block content %}
+
+<div class="task-list">
+
+    {% if user.is_authenticated %}
+
+            <div class="dashboard-grid">
+
+                <!-- Tasks Section - 70% -->
+                <div class="tasks-section">
+
+                    <!-- Task Toolbar -->
+                    <div class="task-toolbar">
+
+                        <div class="add-btn">
+                            <a href="{% url 'create_task' %}" class="submit-btn">
+                                Add new task
+                            </a>
+                        </div>
+
+                        <div class="sort-container">
+
+                            <button type="button" class="sort-btn" onclick="toggleSortMenu()">
+                                <span>Sort By</span>
+                                <span class="sort-arrow"></span>
+                            </button>
+
+                            <div class="sort-menu" id="sortMenu">
+
+                                <a href="?sort=created"
+                                class="{% if request.GET.sort == 'created' or not request.GET.sort %}active{% endif %}">
+                                    Recently Created
+                                </a>
+
+                                <a href="?sort=deadline"
+                                class="{% if request.GET.sort == 'deadline' %}active{% endif %}">
+                                    Deadline
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Task List -->
+                    {% for task in tasks %}
+
+                        <div class="task-box {% if task.is_done %}completed-task{% endif %}">
+
+                            <h3 class="{% if task.is_done %}task-completed{% endif %}">
+                                {{ task.title }}
+                            </h3>
+
+                            <p class="task-description">
+                                {{ task.description|default:"No description provided." }}
+                            </p>
+
+                            <div class="task-footer">
+
+                                <div class="task-meta">
+
+                                    <span>
+                                        Created: {{ task.created_at|date:"Y/m/d H:i" }}
+                                    </span>
+
+                                    {% if task.deadline %}
+                                        <span>
+                                            Deadline: {{ task.deadline|date:"Y/m/d H:i" }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if task.is_done %}
+                                        <span class="done">✓ Completed</span>
+                                    {% else %}
+                                        <span class="pending">○ Pending</span>
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="task-actions">
+
+                                    <form method="POST"
+                                        action="{% url 'toggle_task' task.id %}"
+                                        class="complete-form">
+
+                                        {% csrf_token %}
+
+                                        <input
+                                            type="checkbox"
+                                            class="complete-checkbox"
+                                            {% if task.is_done %}checked{% endif %}
+                                            onchange="this.form.submit()"
+                                        >
+
+                                    </form>
+
+                                    <a href="{% url 'update_task' task.id %}" class="edit-btn">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST" action="{% url 'delete_task' task.id %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <div class="empty">
+                            <h3>No tasks yet!</h3>
+                            <p>Your task list is empty.</p>
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- Upcoming Deadlines - 30% -->
+                <aside class="upcoming-card">
+
+                    <div class="upcoming-header">
+                        <h3>Upcoming Deadlines</h3>
+                        <span class="upcoming-label">Today & Tomorrow</span>
+                    </div>
+
+                    {% for task in upcoming_deadlines %}
+
+                        <div class="upcoming-item">
+                            <div class="upcoming-info">
+                                <span class="upcoming-title">{{ task.title }}</span>
+                                <span class="upcoming-time">
+                                    {{ task.deadline|date:"Y/m/d - H:i" }}
+                                </span>
+                            </div>
+                        </div>
+
+                    {% empty %}
+
+                        <p class="no-upcoming">No upcoming deadlines!</p>
+
+                    {% endfor %}
+
+                </aside>
+
+            </div>
+
+
+    {% else %}
+
+        <div class="empty">
+            <h3>Login to see your tasks!</h3>
+            <p>Please login to view and manage your tasks.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+
+    function toggleSortMenu() {
+        document.getElementById("sortMenu").classList.toggle("show");
+    }
+
+    document.addEventListener("click", function(event) {
+
+        const container = document.querySelector(".sort-container");
+
+        if (container && !container.contains(event.target)) {
+            document.getElementById("sortMenu").classList.remove("show");
+        }
+
+    });
+
+</script>
+
+{% endblock %}

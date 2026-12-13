@@ -1,0 +1,73 @@
+
+{% extends "index.html" %}
+
+{% block title %}Update Task{% endblock %}
+
+{% block content %}
+
+<div class="update-container">
+
+    <div class="update-card">
+
+        <div class="form-header">
+            <h1>Edit Task</h1>
+            <p>Update your task details and save your changes.</p>
+        </div>
+
+        <form method="POST" class="task-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                {% if field.name == "is_done" %}
+
+                    <div class="form-checkbox">
+                        {{ field }}
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+                    </div>
+
+                {% else %}
+
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'home' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

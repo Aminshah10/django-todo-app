@@ -1,0 +1,46 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}My Todo App{% endblock %}</title>
+    
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    {% include "navbar.html" %}
+
+    <main>
+        <div class="container">
+
+            {% block page_header %}
+                <header>
+                    <h1>My Todo App</h1>
+                    <p class="tagline">
+                        Organize your tasks and get things done!
+                    </p>
+                </header>
+            {% endblock %}
+
+            {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+    </main>
+</body>
+</html>
